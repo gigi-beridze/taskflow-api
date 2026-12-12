@@ -8,6 +8,7 @@ import com.taskmanager.entity.User;
 import com.taskmanager.exception.BadRequestException;
 import com.taskmanager.exception.ResourceNotFoundException;
 import com.taskmanager.repository.ProjectRepository;
+import com.taskmanager.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,10 +19,13 @@ import java.util.List;
 public class ProjectService {
 
     private final ProjectRepository projectRepository;
+    private final TaskRepository taskRepository;
     private final UserService userService;
 
-    public ProjectService(ProjectRepository projectRepository, UserService userService) {
+    public ProjectService(ProjectRepository projectRepository, TaskRepository taskRepository,
+                          UserService userService) {
         this.projectRepository = projectRepository;
+        this.taskRepository = taskRepository;
         this.userService = userService;
     }
 
@@ -50,6 +54,8 @@ public class ProjectService {
     @Transactional
     public void delete(Long id) {
         Project project = findProject(id);
+        // A project owns its tasks: delete them first (tasks.project_id is a required FK).
+        taskRepository.deleteAll(taskRepository.findAllByProjectId(id));
         projectRepository.delete(project); // rows in project_members are removed by JPA
     }
 
@@ -78,6 +84,9 @@ public class ProjectService {
             throw new BadRequestException("User " + userId + " is not a member of project " + projectId);
         }
         project.removeMember(userId);
+        // Someone who left the team cannot keep tasks of this project -> unassign them.
+        taskRepository.findAllByProjectIdAndAssigneeId(projectId, userId)
+                .forEach(task -> task.setAssignee(null));
         return ProjectResponse.from(project);
     }
 
