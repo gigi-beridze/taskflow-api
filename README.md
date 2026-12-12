@@ -35,7 +35,7 @@ Wait for `Started TaskmanagerApplication`. The API is at **http://localhost:8080
 
 | What | Command |
 |---|---|
-| Load demo data (4 users, 2 projects, 7 tasks) | `mysql -u root -p task_manager < db/seed.sql` |
+| Load demo data (8 users, 4 projects, 20 tasks) | `mysql -u root -p task_manager < db/seed.sql` |
 | Run the automated tests (no MySQL needed) | `./mvnw test` |
 | Build the WAR | `./mvnw clean package` → `target/taskmanager.war` |
 | Run the WAR on standalone Tomcat | see [section 5](#5-deploying-the-war-to-standalone-tomcat-11) |
