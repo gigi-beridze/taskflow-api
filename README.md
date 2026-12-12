@@ -8,6 +8,51 @@ You can create projects, add team members, and create tasks with a priority (`HI
 
 ---
 
+## Quick start
+
+**Requirements:** JDK 21, MySQL, Postman. Tomcat 11 is needed only for the WAR deployment.
+
+**First time only:**
+```bash
+git clone git@github.com:gigi-beridze/taskflow-api.git
+cd taskflow-api
+cp .env.example .env          # then open .env and set DB_PASSWORD=<your MySQL password>
+```
+
+**Every time:**
+```bash
+brew services start mysql     # 1. start MySQL
+./mvnw spring-boot:run        # 2. start the API (reads .env automatically)
+```
+Wait for `Started TaskmanagerApplication`. The API is at **http://localhost:8080/api/users**. Stop it with `Ctrl + C`.
+
+**Test in Postman:**
+1. **Import** the 3 files in [`postman/`](postman) (only needed once).
+2. Select the environment **"TaskFlow - local"** (top right).
+3. Right-click the **TaskFlow API** collection → **Run collection** → **Run**. You should see **53/53 passed**.
+
+**Useful commands:**
+
+| What | Command |
+|---|---|
+| Load demo data (4 users, 2 projects, 7 tasks) | `mysql -u root -p task_manager < db/seed.sql` |
+| Run the automated tests (no MySQL needed) | `./mvnw test` |
+| Build the WAR | `./mvnw clean package` → `target/taskmanager.war` |
+| Run the WAR on standalone Tomcat | see [section 5](#5-deploying-the-war-to-standalone-tomcat-11) |
+| Use the university database | change the `DB_` lines in `.env`, see [section 6](#6-switching-to-the-university-mysql-server) |
+
+**Troubleshooting:**
+
+| Error | Fix |
+|---|---|
+| `Communications link failure` | MySQL isn't running: `brew services start mysql` |
+| `Access denied for user 'root'` | Wrong `DB_PASSWORD` in `.env` |
+| `Port 8080 already in use` | Find what's using it with `lsof -i :8080` and stop it, or set `SERVER_PORT=8081` in `.env` |
+| `./mvnw: Permission denied` | `chmod +x mvnw` |
+| IntelliJ Maven sync fails | Run from the terminal with `./mvnw spring-boot:run`, or add the `.env` values as environment variables in the IntelliJ run configuration |
+
+---
+
 ## 1. Tech stack
 
 | Layer | Technology |
@@ -139,10 +184,13 @@ brew install tomcat                       # installs Tomcat 11
 TOMCAT=$(brew --prefix tomcat)/libexec
 cp target/taskmanager.war $TOMCAT/webapps/
 
-# The app reads DB_PASSWORD (and DB_URL / DB_USERNAME) from the environment:
+# Tomcat starts from its own folder and does NOT read the project's .env,
+# so pass the password as an environment variable:
 DB_PASSWORD='...' $TOMCAT/bin/catalina.sh run     # or: catalina.sh start / stop
 # -> http://localhost:8080/taskmanager/api/users
 ```
+
+Stop the `./mvnw spring-boot:run` app first, because both use port 8080. In Postman, select the environment **"TaskFlow - Tomcat (WAR)"** (`baseUrl = http://localhost:8080/taskmanager`).
 
 The WAR works because `ServletInitializer extends SpringBootServletInitializer`. Tomcat calls it instead of `main()`. In `pom.xml`, `spring-boot-starter-tomcat` has `provided` scope, so the WAR doesn't bundle a second Tomcat.
 
