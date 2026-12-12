@@ -1,12 +1,18 @@
 package com.taskmanager.controller;
 
-import com.taskmanager.entity.User;
+import com.taskmanager.dto.UserRequest;
+import com.taskmanager.dto.UserResponse;
 import com.taskmanager.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * HTTP layer only: maps URLs to service calls. No business logic here.
+ * Laravel analogy: Route::apiResource('users', UserController::class).
+ */
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -18,24 +24,24 @@ public class UserController {
     }
 
     @GetMapping
-    public List<User> getAll() {
+    public List<UserResponse> getAll() {
         return userService.getAll();
     }
 
     @GetMapping("/{id}")
-    public User getById(@PathVariable Long id) {
+    public UserResponse getById(@PathVariable Long id) {
         return userService.getById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User create(@RequestBody User user) {
-        return userService.create(user);
+    public UserResponse create(@Valid @RequestBody UserRequest request) {
+        return userService.create(request);
     }
 
     @PutMapping("/{id}")
-    public User update(@PathVariable Long id, @RequestBody User user) {
-        return userService.update(id, user);
+    public UserResponse update(@PathVariable Long id, @Valid @RequestBody UserRequest request) {
+        return userService.update(id, request);
     }
 
     @DeleteMapping("/{id}")

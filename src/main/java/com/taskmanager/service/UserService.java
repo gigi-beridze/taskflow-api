@@ -1,47 +1,73 @@
 package com.taskmanager.service;
 
+import com.taskmanager.dto.UserRequest;
+import com.taskmanager.dto.UserResponse;
 import com.taskmanager.entity.User;
+import com.taskmanager.exception.BadRequestException;
+import com.taskmanager.exception.ResourceNotFoundException;
 import com.taskmanager.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class UserService {
 
     private final UserRepository userRepository;
 
+    // Constructor injection: Spring creates UserRepository and passes it in
+    // (like Laravel's service container resolving constructor type-hints).
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    public List<User> getAll() {
-        return userRepository.findAll();
+    public List<UserResponse> getAll() {
+        return userRepository.findAll().stream().map(UserResponse::from).toList();
     }
 
-    public User getById(Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+    public UserResponse getById(Long id) {
+        return UserResponse.from(findUser(id));
     }
 
-    public User create(User user) {
-        if (userRepository.existsByEmail(user.getEmail())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already exists");
+    @Transactional
+    public UserResponse create(UserRequest request) {
+        String email = normalize(request.email());
+        if (userRepository.existsByEmail(email)) {
+            throw new BadRequestException("Email '" + email + "' is already in use");
         }
-        return userRepository.save(user);
+        User saved = userRepository.save(new User(request.name().trim(), email));
+        return UserResponse.from(saved);
     }
 
-    public User update(Long id, User data) {
-        User user = getById(id);
-        user.setName(data.getName());
-        user.setEmail(data.getEmail());
-        return userRepository.save(user);
+    @Transactional
+    public UserResponse update(Long id, UserRequest request) {
+        User user = findUser(id);
+        String email = normalize(request.email());
+        if (userRepository.existsByEmailAndIdNot(email, id)) {
+            throw new BadRequestException("Email '" + email + "' is already in use");
+        }
+        user.setName(request.name().trim());
+        user.setEmail(email);
+        // No save() needed: inside a transaction, changes to a managed entity are
+        // flushed automatically on commit ("dirty checking").
+        return UserResponse.from(user);
     }
 
+    @Transactional
     public void delete(Long id) {
-        getById(id);
-        userRepository.deleteById(id);
+        User user = findUser(id);
+        userRepository.delete(user);
+    }
+
+    /** Used by other services; throws 404 if the user does not exist. */
+    public User findUser(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User", id));
+    }
+
+    private static String normalize(String email) {
+        return email.trim().toLowerCase();
     }
 }
