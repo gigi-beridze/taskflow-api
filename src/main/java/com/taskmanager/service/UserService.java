@@ -5,6 +5,7 @@ import com.taskmanager.dto.UserResponse;
 import com.taskmanager.entity.User;
 import com.taskmanager.exception.BadRequestException;
 import com.taskmanager.exception.ResourceNotFoundException;
+import com.taskmanager.repository.ProjectRepository;
 import com.taskmanager.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,11 +17,13 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ProjectRepository projectRepository;
 
-    // Constructor injection: Spring creates UserRepository and passes it in
+    // Constructor injection: Spring creates the repositories and passes them in
     // (like Laravel's service container resolving constructor type-hints).
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, ProjectRepository projectRepository) {
         this.userRepository = userRepository;
+        this.projectRepository = projectRepository;
     }
 
     public List<UserResponse> getAll() {
@@ -58,6 +61,9 @@ public class UserService {
     @Transactional
     public void delete(Long id) {
         User user = findUser(id);
+        // Remove the user from every project team first, otherwise the
+        // project_members foreign key would block the DELETE.
+        projectRepository.findAllByMembersId(id).forEach(p -> p.removeMember(id));
         userRepository.delete(user);
     }
 
