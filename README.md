@@ -95,11 +95,9 @@ The full DDL is in [`db/schema.sql`](db/schema.sql) and the demo data in [`db/se
 Prerequisites: JDK 21, MySQL running (`brew services start mysql`).
 
 ```bash
-# 1. Database credentials come from environment variables (nothing secret in git)
-export DB_PASSWORD='your-mysql-root-password'
-# optional, these are the defaults:
-# export DB_URL='jdbc:mysql://localhost:3306/task_manager?createDatabaseIfNotExist=true'
-# export DB_USERNAME=root
+# 1. Create your local config from the template and set your MySQL password in it
+cp .env.example .env
+#    then edit .env -> DB_PASSWORD=your-mysql-root-password
 
 # 2. Run with embedded Tomcat (Hibernate creates or updates the tables automatically)
 ./mvnw spring-boot:run
@@ -108,6 +106,21 @@ export DB_PASSWORD='your-mysql-root-password'
 # 3. (optional) load demo data
 mysql -u root -p task_manager < db/seed.sql
 ```
+
+### Configuration (`.env`)
+
+`application.properties` imports `.env` from the project root (`spring.config.import=optional:file:.env[.properties]`). `.env` is git-ignored. `.env.example` is the committed template.
+
+| Variable | Default (if not set anywhere) | Purpose |
+|---|---|---|
+| `SERVER_PORT` | `8080` | HTTP port |
+| `DB_URL` | `jdbc:mysql://localhost:3306/task_manager?createDatabaseIfNotExist=true` | JDBC URL |
+| `DB_USERNAME` | `root` | MySQL user |
+| `DB_PASSWORD` | *(empty)* | MySQL password |
+| `JPA_DDL_AUTO` | `update` | `update` / `validate` / `none` |
+| `JPA_SHOW_SQL` | `true` | print SQL in the console |
+
+Priority: **real environment variables > `.env` > defaults**. For example, `DB_PASSWORD=x ./mvnw spring-boot:run` overrides `.env` for one run.
 
 Run the automated tests. They use an in-memory H2 database, so MySQL isn't needed:
 
@@ -143,14 +156,15 @@ export DB_PASSWORD='...'
 
 ## 6. Switching to the university MySQL server
 
-No code changes are needed. Only the environment variables change:
+No code changes are needed. In `.env`, use the "university server" lines from `.env.example`:
 
-```bash
-export DB_URL='jdbc:mysql://<university-host>:3306/<db-name>'
-export DB_USERNAME='<student-user>'
-export DB_PASSWORD='<password>'
-./mvnw spring-boot:run      # or restart Tomcat with these variables in setenv.sh
+```properties
+DB_URL=jdbc:mysql://<university-host>:3306/<db-name>
+DB_USERNAME=<student-user>
+DB_PASSWORD=<password>
 ```
+
+Then run `./mvnw spring-boot:run` again. For standalone Tomcat, put the same values in `setenv.sh` (see section 5). Tomcat starts from its own folder, so it won't find the project's `.env`.
 
 If the student account can't create tables, run `db/schema.sql` on that server first (change `task_manager` to the database name you were given).
 
