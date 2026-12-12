@@ -8,7 +8,11 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "tasks")
+// Composite index speeds up the filter "WHERE project_id = ? AND assignee_id = ?"
+@Table(name = "tasks", indexes = {
+        @Index(name = "idx_tasks_project_assignee", columnList = "project_id, assignee_id"),
+        @Index(name = "idx_tasks_assignee", columnList = "assignee_id")
+})
 @Getter @Setter
 @NoArgsConstructor
 public class Task {

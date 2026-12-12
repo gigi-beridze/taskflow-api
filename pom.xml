@@ -82,6 +82,8 @@
 	</dependencies>
 
 	<build>
+		<!-- WAR file name -> deployed at http://localhost:8080/taskmanager -->
+		<finalName>taskmanager</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
