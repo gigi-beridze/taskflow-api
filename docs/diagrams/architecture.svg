@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="560" viewBox="0 0 1540 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="1540" height="560" fill="#ffffff"/>
+  <!-- Postman -->
+  <rect x="30" y="215" width="170" height="130" rx="14" fill="#FFF1E8" stroke="#F97316" stroke-width="2.5"/>
+  <text x="115" y="268" text-anchor="middle" font-size="24" font-weight="bold" fill="#9A3412">Postman</text>
+  <text x="115" y="298" text-anchor="middle" font-size="17" fill="#9A3412">REST client</text>
+<g transform="translate(140,0)">
+  <!-- Tomcat -->
+  <rect x="270" y="40" width="860" height="480" rx="18" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="295" y="78" font-size="22" font-weight="bold" fill="#334155">Apache Tomcat 11</text>
+  <text x="295" y="104" font-size="16" fill="#64748B">embedded (dev) or standalone WAR deployment</text>
+  <rect x="300" y="125" width="800" height="370" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="320" y="158" font-size="20" font-weight="bold" fill="#166534">Spring Boot application (Java 21)</text>
+  <!-- layers -->
+  <g font-size="19">
+    <rect x="330" y="215" width="210" height="130" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="435" y="262" text-anchor="middle" font-weight="bold" fill="#1E3A8A">Controllers</text>
+    <text x="435" y="288" text-anchor="middle" font-size="15" fill="#1E3A8A">@RestController</text>
+    <text x="435" y="310" text-anchor="middle" font-size="15" fill="#1E3A8A">HTTP + DTOs + @Valid</text>
+    <rect x="595" y="215" width="210" height="130" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+    <text x="700" y="262" text-anchor="middle" font-weight="bold" fill="#4C1D95">Services</text>
+    <text x="700" y="288" text-anchor="middle" font-size="15" fill="#4C1D95">@Service, @Transactional</text>
+    <text x="700" y="310" text-anchor="middle" font-size="15" fill="#4C1D95">business rules</text>
+    <rect x="860" y="215" width="210" height="130" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="965" y="262" text-anchor="middle" font-weight="bold" fill="#78350F">Repositories</text>
+    <text x="965" y="288" text-anchor="middle" font-size="15" fill="#78350F">Spring Data JPA</text>
+    <text x="965" y="310" text-anchor="middle" font-size="15" fill="#78350F">Hibernate (ORM)</text>
+    <rect x="330" y="395" width="740" height="70" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="700" y="425" text-anchor="middle" font-weight="bold" fill="#7F1D1D">GlobalExceptionHandler (@RestControllerAdvice)</text>
+    <text x="700" y="450" text-anchor="middle" font-size="15" fill="#7F1D1D">exceptions → consistent JSON errors (400 / 404 / 409 / 500)</text>
+  </g>
+  <!-- MySQL -->
+  <g>
+    <ellipse cx="1290" cy="225" rx="85" ry="24" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+    <path d="M1205,225 L1205,335 A85,24 0 0 0 1375,335 L1375,225" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+    <ellipse cx="1290" cy="225" rx="85" ry="24" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+    <text x="1290" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#075985">MySQL</text>
+    <text x="1290" y="318" text-anchor="middle" font-size="15" fill="#075985">task_manager</text>
+  </g>
+</g>
+  <!-- arrows -->
+  <g stroke="#334155" stroke-width="2.5" fill="none">
+    <line x1="202" y1="265" x2="466" y2="265" marker-end="url(#a)"/>
+    <line x1="466" y1="300" x2="202" y2="300" marker-end="url(#a)"/>
+    <line x1="682" y1="280" x2="731" y2="280" marker-end="url(#a)"/>
+    <line x1="947" y1="280" x2="996" y2="280" marker-end="url(#a)"/>
+    <line x1="1212" y1="280" x2="1341" y2="280" marker-end="url(#a)"/>
+    <line x1="840" y1="347" x2="840" y2="391" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  </g>
+  <text x="300" y="252" text-anchor="middle" font-size="14" fill="#334155">HTTP request (JSON)</text>
+  <text x="300" y="324" text-anchor="middle" font-size="14" fill="#334155">JSON + status code</text>
+  <text x="1430" y="380" text-anchor="middle" font-size="15" fill="#334155">via JDBC driver</text>
+  <text x="1430" y="400" text-anchor="middle" font-size="15" fill="#334155">(mysql-connector-j, SQL)</text>
+</svg>

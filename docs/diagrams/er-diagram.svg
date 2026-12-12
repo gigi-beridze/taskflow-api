@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="720" viewBox="0 0 1300 720" font-family="Helvetica, Arial, sans-serif" font-size="17">
+  <rect width="1300" height="720" fill="#ffffff"/>
+  <style>
+    .hd{font-weight:bold;fill:#fff;font-size:20px}
+    .pk{font-weight:bold;fill:#0F172A}
+    .fk{fill:#1D4ED8}
+    .ty{fill:#64748B;font-size:15px}
+    .rel{stroke:#334155;stroke-width:2.5;fill:none}
+    .lbl{font-size:15px;fill:#334155;font-style:italic}
+    .card{font-size:18px;font-weight:bold;fill:#334155}
+  </style>
+  <!-- users -->
+  <g transform="translate(60,60)">
+    <rect width="320" height="170" rx="10" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h300 a10,10 0 0 1 10,10 v32 h-320 z" fill="#2563EB"/>
+    <text x="16" y="29" class="hd">users</text>
+    <text x="16" y="74" class="pk">🔑 id</text><text x="304" y="74" class="ty" text-anchor="end">BIGINT PK</text>
+    <text x="16" y="108">name</text><text x="304" y="108" class="ty" text-anchor="end">VARCHAR(100) NN</text>
+    <text x="16" y="142">email</text><text x="304" y="142" class="ty" text-anchor="end">VARCHAR(150) UNIQUE</text>
+  </g>
+  <!-- projects -->
+  <g transform="translate(920,60)">
+    <rect width="320" height="170" rx="10" fill="#fff" stroke="#16A34A" stroke-width="2.5"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h300 a10,10 0 0 1 10,10 v32 h-320 z" fill="#16A34A"/>
+    <text x="16" y="29" class="hd">projects</text>
+    <text x="16" y="74" class="pk">🔑 id</text><text x="304" y="74" class="ty" text-anchor="end">BIGINT PK</text>
+    <text x="16" y="108">name</text><text x="304" y="108" class="ty" text-anchor="end">VARCHAR(150) NN</text>
+    <text x="16" y="142">description</text><text x="304" y="142" class="ty" text-anchor="end">VARCHAR(1000)</text>
+  </g>
+  <!-- project_members -->
+  <g transform="translate(490,75)">
+    <rect width="320" height="136" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="2.5"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h300 a10,10 0 0 1 10,10 v32 h-320 z" fill="#7C3AED"/>
+    <text x="16" y="29" class="hd">project_members</text>
+    <text x="16" y="74" class="pk fk">🔑 project_id</text><text x="304" y="74" class="ty" text-anchor="end">PK, FK → projects</text>
+    <text x="16" y="108" class="pk fk">🔑 user_id</text><text x="304" y="108" class="ty" text-anchor="end">PK, FK → users</text>
+  </g>
+  <!-- tasks -->
+  <g transform="translate(490,370)">
+    <rect width="400" height="330" rx="10" fill="#fff" stroke="#D97706" stroke-width="2.5"/>
+    <path d="M0,10 a10,10 0 0 1 10,-10 h380 a10,10 0 0 1 10,10 v32 h-400 z" fill="#D97706"/>
+    <text x="16" y="29" class="hd">tasks</text>
+    <text x="16" y="74" class="pk">🔑 id</text><text x="384" y="74" class="ty" text-anchor="end">BIGINT PK</text>
+    <text x="16" y="106">title</text><text x="384" y="106" class="ty" text-anchor="end">VARCHAR(200) NN</text>
+    <text x="16" y="138">description</text><text x="384" y="138" class="ty" text-anchor="end">VARCHAR(2000)</text>
+    <text x="16" y="170">priority</text><text x="384" y="170" class="ty" text-anchor="end">ENUM: HIGH, MEDIUM, LOW</text>
+    <text x="16" y="202">status</text><text x="384" y="202" class="ty" text-anchor="end">ENUM: TODO, IN_PROGRESS, DONE</text>
+    <text x="16" y="234" class="fk">project_id</text><text x="384" y="234" class="ty" text-anchor="end">FK → projects, NN</text>
+    <text x="16" y="266" class="fk">assignee_id</text><text x="384" y="266" class="ty" text-anchor="end">FK → users, NULL</text>
+    <text x="16" y="298">created_at / updated_at</text><text x="384" y="298" class="ty" text-anchor="end">DATETIME</text>
+  </g>
+  <!-- relations -->
+  <path class="rel" d="M380,143 L490,143"/>
+  <text x="392" y="133" class="card">1</text><text x="466" y="133" class="card">N</text>
+  <path class="rel" d="M920,143 L810,143"/>
+  <text x="900" y="133" class="card">1</text><text x="818" y="133" class="card">N</text>
+  <text x="650" y="258" class="lbl" text-anchor="middle">Project ⇄ User: many-to-many (team)</text>
+  <path class="rel" d="M1080,230 L1080,560 L890,560"/>
+  <text x="1092" y="250" class="card">1</text><text x="902" y="550" class="card">N</text>
+  <text x="1095" y="400" class="lbl">project contains tasks</text>
+  <text x="1095" y="422" class="lbl">(required)</text>
+  <path class="rel" d="M320,230 L320,610 L490,610" stroke-dasharray="9 6"/>
+  <text x="332" y="250" class="card">0..1</text><text x="468" y="600" class="card">N</text>
+  <text x="40" y="400" class="lbl">user is assignee of tasks</text>
+  <text x="40" y="422" class="lbl">(optional, NULL = unassigned)</text>
+</svg>
