@@ -340,9 +340,6 @@ postman/                             # collection + environments
 docs/                                # Word description, PowerPoint, diagrams
 ```
 
-## 12. Team
+## 12. Author
 
-| Student | Responsibilities |
-|---|---|
-| Student A | Database design, entities, repositories, filtering query, Tomcat deployment |
-| Student B | Services, controllers, validation, exception handling, Postman collection, documentation |
+**Gigi Beridze**: individual course project (topic 12). Design, implementation, testing, deployment and documentation.
